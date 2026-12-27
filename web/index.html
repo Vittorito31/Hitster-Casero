@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.deezer.com; media-src https:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08070d">
+<title>Canción misteriosa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body data-vista="inicio">
+
+<main class="vista" id="inicio">
+  <svg class="anillos" viewBox="0 0 200 200" aria-hidden="true">
+    <circle class="a1" cx="100" cy="100" r="94" pathLength="100"/>
+    <circle class="a2" cx="100" cy="100" r="85" pathLength="100"/>
+    <circle class="a3" cx="100" cy="100" r="76" pathLength="100"/>
+    <circle class="a4" cx="100" cy="100" r="67" pathLength="100"/>
+    <text x="100" y="124" text-anchor="middle">?</text>
+  </svg>
+  <h1>Canción misteriosa</h1>
+  <p class="ayuda">Escanea una tarjeta y adivina qué suena.</p>
+  <button class="principal" data-accion="escanear">Escanear</button>
+</main>
+
+<main class="vista" id="escaner">
+  <video id="camara" playsinline muted></video>
+  <div class="mira" aria-hidden="true"></div>
+  <p id="aviso-escaner" class="aviso" role="status"></p>
+  <button class="secundario" data-accion="cancelar">Cancelar</button>
+</main>
+
+<main class="vista" id="reproductor">
+  <button id="disco" class="disco" data-accion="alternar" aria-label="Reproducir">
+    <svg class="anillos" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="a1" cx="100" cy="100" r="86" pathLength="100"/>
+      <circle class="a2" cx="100" cy="100" r="78" pathLength="100"/>
+      <circle class="a3" cx="100" cy="100" r="70" pathLength="100"/>
+      <circle class="a4" cx="100" cy="100" r="62" pathLength="100"/>
+    </svg>
+    <svg class="progreso" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="pista" cx="100" cy="100" r="96"/>
+      <circle id="avance" cx="100" cy="100" r="96" pathLength="100"/>
+    </svg>
+    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="i-play" d="M8 5.2v13.6L19 12z"/>
+      <path class="i-pausa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>
+    </svg>
+  </button>
+  <p id="estado" class="estado" role="status"></p>
+  <div class="botones">
+    <button class="secundario" data-accion="repetir">Repetir</button>
+    <button class="principal" data-accion="escanear">Escanear la siguiente</button>
+  </div>
+</main>
+
+<main class="vista" id="error">
+  <p class="signo" aria-hidden="true">!</p>
+  <p id="mensaje-error" class="mensaje" role="alert"></p>
+  <div class="botones">
+    <button class="secundario" data-accion="reintentar">Reintentar</button>
+    <button class="principal" data-accion="escanear">Escanear otra</button>
+  </div>
+</main>
+
+<audio id="audio" preload="auto"></audio>
+</body>
+</html>

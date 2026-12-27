@@ -1,0 +1,15 @@
+# Respuestas del juego: nunca se publican
+canciones.json
+copias/
+local/
+Referencia_tarjeta.jpg
+
+# Claves
+.env
+.env.*
+
+# Entorno
+.venv/
+__pycache__/
+.claude/launch.json
+.claude/settings.local.json
