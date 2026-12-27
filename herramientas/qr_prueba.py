@@ -7,28 +7,12 @@ import html
 import random
 import sys
 
-import cv2
 import numpy as np
 
 import comun
+from qr import MARGEN, leer_matriz, matriz_qr
 
 SALIDA = comun.RAIZ / "local" / "qr_prueba.html"
-MARGEN = 4  # Módulos blancos que exige la norma alrededor del QR
-
-
-def matriz_qr(texto):
-    """Matriz booleana del QR (True = negro), sin margen."""
-    ajustes = cv2.QRCodeEncoder.Params()
-    ajustes.correction_level = cv2.QRCodeEncoder_CORRECT_LEVEL_M
-    negro = cv2.QRCodeEncoder.create(ajustes).encode(texto) == 0
-    filas, columnas = np.where(negro.any(1))[0], np.where(negro.any(0))[0]
-    return negro[filas[0]:filas[-1] + 1, columnas[0]:columnas[-1] + 1]
-
-
-def leer_qr(matriz, escala=8):
-    imagen = np.where(np.pad(matriz, MARGEN), 0, 255).astype(np.uint8)
-    imagen = cv2.resize(imagen, None, fx=escala, fy=escala, interpolation=cv2.INTER_NEAREST)
-    return cv2.QRCodeDetector().detectAndDecode(imagen)[0]
 
 
 def svg_qr(matriz):
@@ -66,7 +50,7 @@ def main():
     for n, c in enumerate(canciones, 1):
         url = comun.url_qr(c["codigo"])
         matriz = matriz_qr(url)
-        if leer_qr(matriz) != url:
+        if leer_matriz(matriz) != url:
             sys.exit(f"El QR de {c['codigo']} no se lee bien")
         respuesta = html.escape(f"{c['artista']} · {c['titulo']} · {c['anio']}")
         fichas.append(f"<figure>{svg_qr(matriz)}<figcaption>{n} · {c['codigo']}"
