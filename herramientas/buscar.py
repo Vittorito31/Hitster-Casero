@@ -147,10 +147,15 @@ def investigar(p):
 
     elegido, fuente, dudas_anio = decidir_anio(anios)
     dudas += dudas_anio
+    if it and it["anio"] and elegido and it["anio"] - elegido >= 2:
+        dudas.append(f"el audio es de un disco de {it['anio']} («{it['disco']}»): puede ser una reedición o una regrabación")
+    # Con un enlace de Spotify la duración ya dice qué grabación es.
     grabaciones = varias_grabaciones(buenas + buenas_dz)
-    if elegido and elegido < 1980 and len(grabaciones) > 1:
+    if p["origen"] == "texto" and elegido and elegido < 1980 and len(grabaciones) > 1:
         dudas.append(f"hay grabaciones de distinta duración ({', '.join(grabaciones)}): puede haber una regrabación")
-    dudas += [f"{n} no ha respondido" for n in caidas]
+    # Que falte una fuente solo es una duda si el año se queda sin contrastar.
+    if len({n for n, v in anios.items() if v and v == elegido}) < 2:
+        dudas += [f"{n} no ha respondido" for n in caidas]
 
     # Con Spotify mandan sus nombres; con texto, los de la tienda, que corrigen erratas y tildes.
     nombre = p if p["origen"] == "spotify" else it or dz or p
@@ -160,7 +165,7 @@ def investigar(p):
         "anio": elegido, "origen_anio": fuente, "anios": {k: v for k, v in anios.items() if v}, "articulo": articulo,
         "itunes_id": it and it["id"], "preview_url": it and it["preview"], "disco": it and it["disco"],
         "deezer_id": dz and dz["id"], "isrc": dz and dz.get("isrc"),
-        "duracion_ms": referencia, "dudas": dudas, "duplicada": None, "pedido": f"{artista} | {titulo}",
+        "duracion_ms": referencia, "dudas": dudas, "sin_respuesta": caidas, "duplicada": None, "pedido": f"{artista} | {titulo}",
     }
 
 def tabla(canciones):
@@ -202,6 +207,12 @@ def main():
     PROPUESTA.write_text(json.dumps({"creada": f"{datetime.now():%Y-%m-%d %H:%M}", "canciones": fichas}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("\n" + tabla(fichas))
+    calladas = {}
+    for n, f in enumerate(fichas, 1):
+        for fuente in f.get("sin_respuesta", []):
+            calladas.setdefault(fuente, []).append(n)
+    avisos += [f"{fuente} no ha respondido en {len(ns)}: {', '.join(map(str, ns))}. Repite la búsqueda más tarde si quieres contrastarlas."
+               for fuente, ns in calladas.items()]
     for aviso in avisos:
         print(f"\nAVISO: {aviso}")
     print(f"\nPropuesta guardada en {PROPUESTA}. Todavía no se ha añadido nada.")

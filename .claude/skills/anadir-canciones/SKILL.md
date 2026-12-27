@@ -24,17 +24,20 @@ La playlist no puede ser privada. Si Spotify no la encuentra, pide al usuario qu
 py herramientas/buscar.py --archivo local/entrada.txt
 ```
 
-Tarda entre 5 y 20 segundos por canción. Con más de 15, ejecútalo en segundo plano. No lances dos búsquedas a la vez.
+Una lista de 100 canciones tarda unos 10 minutos. Con más de 15, ejecútalo en segundo plano. No lances dos búsquedas a la vez. Repetirla es rápido: lo ya consultado está en caché y solo se pide lo que falló.
 
 ## 3. Enseña la tabla y espera
 
 Antes de enseñarla, revisa `local/propuesta.json`:
 
 - **Años dudosos**: investiga tú cada uno (búsqueda web, artículo del campo `articulo`) y propón un año con su motivo. Aplica la regla de años de `CLAUDE.md`. Ojo con las versiones: cuenta el año de la grabación de ese artista, no el de la canción original.
+  - Wikipedia un año más que MusicBrainz suele ser el single, publicado después del disco: vale el más antiguo.
+  - iTunes solo, con una fecha anterior a MusicBrainz y Wikipedia, suele ser un error de la tienda. Compruébalo con la fecha del disco original.
+  - «El audio es de un disco de…» puede ser una reedición inofensiva o una regrabación. Si es una regrabación, busca el audio original o pregunta qué versión quiere.
 - **Años sin duda que te suenen raros**: dilo también.
 - **Títulos y artistas**: edita el JSON si hace falta. En español, mayúscula solo en la primera palabra y en los nombres propios. Quita coletillas que no sean del título.
 - **Duración que no cuadra, disco en directo o varias grabaciones**: comprueba que la elegida es la original.
-- **«MusicBrainz no ha respondido»** no es grave si otras dos fuentes coinciden. Si falta contraste, repite la búsqueda más tarde.
+- **«MusicBrainz no ha respondido»** en el aviso final no es grave: esas canciones ya tienen dos fuentes que coinciden. Si aparece en la columna de dudas, falta contraste: repite la búsqueda.
 
 Enseña **todas** las canciones en una tabla con número, título, artista, año, fuente y dudas. Marca en negrita los años que no coinciden y las duplicadas. Traslada los avisos, como una playlist cortada a 100.
 

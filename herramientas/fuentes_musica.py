@@ -77,16 +77,16 @@ def pedir_json(url, dias_cache=0, **parametros):
     archivo = CACHE / (hashlib.sha1(url.encode()).hexdigest() + ".json")
     if dias_cache and archivo.exists() and time.time() - archivo.stat().st_mtime < dias_cache * 86400:
         return json.loads(archivo.read_text(encoding="utf-8"))
-    for _ in range(4):
+    for _ in range(5):
         texto = _pedir(url)
         datos = json.loads(texto) if texto else {}
-        # Deezer avisa del límite de peticiones con un 200 y un error dentro.
-        if isinstance(datos, dict) and isinstance(datos.get("error"), dict) and datos["error"].get("code") == 4:
-            time.sleep(5)
-            continue
-        break
+        # Deezer y Wikipedia avisan de que están saturadas con un 200 y un error dentro.
+        # El 800 de Deezer no es un fallo: significa que esa pista no existe.
+        if not datos.get("error") or datos["error"].get("code") == 800:
+            break
+        time.sleep(5)
     else:
-        raise FuenteCaida("deezer: demasiadas peticiones")
+        raise FuenteCaida(urllib.parse.urlparse(url).netloc)
     if dias_cache:
         CACHE.mkdir(parents=True, exist_ok=True)
         archivo.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
@@ -118,7 +118,7 @@ def audio_suena(url):
 
 # Coletillas que no cambian la grabación: se quitan del título.
 RUIDO = re.compile(
-    r"remaster|remasteriz|\bmono\b|\bst[eé]r[eé]o\b|\best[eé]reo\b|album version|single version|original (version|mix|recording)"
+    r"^(?:19|20)\d\d$|remaster|remasteriz|\bmono\b|\bst[eé]r[eé]o\b|\best[eé]reo\b|album version|single version|original (version|mix|recording)"
     r"|versi[oó]n (original|[aá]lbum|single)|radio (edit|version|mix)|\bfeat\b|\bft\b|featuring|^from |motion picture|soundtrack"
     r"|banda sonora|bonus track|explicit|deluxe|anniversary|aniversario", re.I)
 # Señales de que es otra versión.
