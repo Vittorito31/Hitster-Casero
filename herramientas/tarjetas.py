@@ -389,7 +389,7 @@ def main():
     if not canciones:
         sys.exit("No hay tarjetas pendientes.")
 
-    ruta = LOCAL / f"tarjetas_{datetime.now():%Y-%m-%d_%H%M}{'_ahorro' if a.ahorro else ''}.pdf"
+    ruta = LOCAL / f"tarjetas_{datetime.now():%Y-%m-%d_%H%M%S}{'_ahorro' if a.ahorro else ''}.pdf"
     generar(canciones, ruta, a.ahorro, ajuste)
     fallos = comprobar(ruta, canciones, ajuste)
     if fallos:
