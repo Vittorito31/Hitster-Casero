@@ -3,6 +3,7 @@
 canciones.json no se publica: contiene las respuestas.
 web/datos.json solo lleva código, IDs y previewUrl.
 """
+import hashlib
 import json
 import os
 import re
@@ -27,6 +28,15 @@ ESTADOS = {"pendiente", "impresa"}
 
 def url_qr(codigo):
     return f"{BASE_QR}?c={codigo}"
+
+
+def mmss(ms):
+    return f"{ms // 60000}:{ms // 1000 % 60:02d}"
+
+
+def huella(cancion):
+    """Resumen de lo que va impreso, para saber si una tarjeta cambió después de generar el PDF."""
+    return hashlib.sha1(f"{cancion['artista']}|{cancion['titulo']}|{cancion['anio']}".encode()).hexdigest()[:8]
 
 
 def cargar():

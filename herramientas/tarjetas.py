@@ -231,6 +231,8 @@ def lienzo(ruta, titulo):
 
 def generar(canciones, ruta, ahorro, ajuste):
     pdf = lienzo(ruta, "Tarjetas")
+    # Qué tarjetas lleva y con qué texto, para marcarlas después como impresas (lista.py)
+    pdf.setKeywords(" ".join(f"{c['codigo']}:{comun.huella(c)}" for c in canciones))
     for inicio in range(0, len(canciones), POR_HOJA):
         hoja = canciones[inicio:inicio + POR_HOJA]
         if not ahorro:
